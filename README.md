@@ -2,158 +2,132 @@
 
 **An emergency healthcare coordination platform**
 
-MediResQ is a healthcare coordination project designed to bring
-patients, hospitals, and ambulance services into one connected
-experience. The project aims to make emergency coordination easier by
-providing interfaces for discovering hospitals, viewing bed
-availability, raising emergency requests, and managing hospital and
-ambulance operations.
+MediResQ is an academic project that brings patients, hospitals, and ambulance services into one connected experience. It aims to make emergency coordination easier through interfaces for exploring hospitals, viewing bed information, raising emergency requests, and managing hospital and ambulance workflows.
 
-> **Project status:** Frontend prototype. The mobile and web
-> applications currently contain frontend workflows and
-> demonstration/mock data. Backend services and live data integration
-> are planned as a later development step.
+> **Project status:** Frontend prototype. The mobile and web applications currently demonstrate frontend workflows. Some screens use mock/demo data; backend services and live-data integration are future development work.
 
-------------------------------------------------------------------------
+## Quick start — Web application (Windows)
 
-## Project Applications
+**The easiest way to run the web app is to double-click `RUN-WEB-APP.bat` in this repository's main folder.**
 
-This repository contains two separate applications:
+The launcher automatically:
+1. Checks that Node.js and npm are installed.
+2. Enters the `web-app` folder.
+3. Installs dependencies if they are not already installed.
+4. Starts the Vite development server.
 
-  Application          Folder          Technology
-  -------------------- --------------- --------------------------------
-  Mobile application   `mobile-app/`   React Native, Expo, TypeScript
-  Web application      `web-app/`      React, Vite, JavaScript
+When the server starts, open the local URL printed in the terminal (usually `http://localhost:5173/`) in a browser.
 
-## Key Features
+**Prerequisite:** Install the [Node.js LTS version](https://nodejs.org/) before running the launcher. Keep the launcher window open while using the app.
 
-### Mobile application
+### Run manually (Windows, macOS, or Linux)
 
-The mobile application includes interfaces and workflows for: - User
-entry and login screens - Exploring hospitals and viewing hospital bed
-information - Hospital-facing dashboard and patient/request screens -
-Ambulance-facing dashboard, trip, request, history, and profile
-screens - User profile and activity screens
+From the repository's main folder:
 
-### Web application
-
-The web application includes a hospital management dashboard prototype
-with: - Hospital sign-in and registration interfaces - Hospital overview
-and emergency request management - Room and bed management, including
-emergency-bed views - Patient and admission management - Ambulance and
-driver management - Emergency-room management - Live ambulance tracking
-interface - Billing, payment, request history, reports, and analytics
-interfaces - Theme switching and reusable dashboard components
-
-Some screens use mock/demo data and are intended to demonstrate the
-frontend experience.
-
-------------------------------------------------------------------------
-
-## Repository Structure
-
-``` text
-MediResQ/
-├── mobile-app/       # React Native / Expo mobile application
-├── web-app/          # React / Vite web application
-├── .gitignore
-└── README.md
-```
-
-Each application has its own `package.json` and must be installed and
-started from its own directory.
-
-------------------------------------------------------------------------
-
-## Getting Started
-
-### Prerequisites
-
-Install the following before running the project: -
-[Node.js](https://nodejs.org/) (LTS version recommended) - npm (included
-with Node.js) - For mobile development: [Expo
-Go](https://expo.dev/client) on a compatible phone, or an Android
-emulator
-
-Check your installations:
-
-``` bash
-node -v
-npm -v
-```
-
-### 1. Run the web application
-
-Open a terminal in the repository root and run:
-
-``` bash
+```bash
 cd web-app
 npm install
 npm run dev
 ```
 
-Vite will print a local development URL in the terminal (commonly
-`http://localhost:5173/`). Open that URL in your browser.
+Then open the local URL shown in the terminal.
 
-### 2. Run the mobile application
+## Project applications
 
-Open a **new terminal** in the repository root and run:
+This repository contains two separate frontend applications:
 
-``` bash
+| Application | Folder | Technology |
+|---|---|---|
+| Mobile application | `mobile-app/` | React Native, Expo, TypeScript |
+| Web application | `web-app/` | React, Vite, JavaScript |
+
+Each application has its own `package.json`. Run package commands from the corresponding application folder, not from the repository root.
+
+## Key features
+
+### Mobile application
+- User entry and login screens
+- Hospital exploration and hospital-bed information
+- Hospital-facing dashboard, patient, and request screens
+- Ambulance-facing dashboard, trip, request, history, and profile screens
+- User profile and activity screens
+
+### Web application
+- Hospital sign-in and registration interfaces
+- Hospital overview and emergency request management
+- Room and bed management, including emergency-bed views
+- Patient and admission management
+- Ambulance and driver management
+- Emergency-room management
+- Live ambulance tracking interface
+- Billing, payment, request history, reports, and analytics interfaces
+- Theme switching and reusable dashboard components
+
+Some features are represented by prototype screens and demonstration data; they should not be interpreted as live hospital or ambulance integrations.
+
+## Run the mobile application
+
+Install [Node.js](https://nodejs.org/) and the Expo Go app on a compatible phone, or prepare an Android emulator.
+
+From the repository's main folder:
+
+```bash
 cd mobile-app
 npm install
 npx expo start
 ```
 
-Follow the Expo instructions shown in the terminal. You can scan the QR
-code using Expo Go, or run the app using an available emulator.
+Follow the Expo instructions in the terminal to open the app on a device or emulator.
 
-> If you are already inside `web-app`, return to the repository root
-> before entering `mobile-app`:
->
-> ``` bash
-> cd ..
-> cd mobile-app
-> ```
+## Repository structure
 
-------------------------------------------------------------------------
+```text
+MediResQ/
+├── mobile-app/          # React Native / Expo mobile application
+├── web-app/             # React / Vite web application
+├── RUN-WEB-APP.bat      # Windows one-click web-app launcher
+├── .gitignore
+└── README.md
+```
 
-## Development Notes
+## Prerequisites
 
--   Install dependencies separately in `mobile-app/` and `web-app/`.
--   Do not run `npm install` from the repository root; there is no
-    root-level `package.json`.
--   `node_modules/`, build output, Expo-generated files, and environment
-    files are excluded through Git ignore rules.
--   The current project is focused on frontend development. Do not
-    assume that demo data or prototype authentication represents a
-    production backend or live hospital integration.
+- [Node.js](https://nodejs.org/) (LTS version recommended)
+- npm (included with Node.js)
+- For mobile testing: [Expo Go](https://expo.dev/client) or an Android emulator
 
-## Team and Contributions
+Check the installation:
 
-MediResQ is being developed as a collaborative academic project. The
-mobile and web applications are maintained as separate frontend
-codebases within this repository.
+```bash
+node -v
+npm -v
+```
 
-*Add team member names, roles, institution, and project-guide details
-here if required for your evaluation submission.*
+## Development notes
 
-------------------------------------------------------------------------
+- Install dependencies separately in `mobile-app/` and `web-app/`.
+- There is no root-level `package.json`; do not run `npm install` from the repository root.
+- `node_modules/`, build output, Expo-generated files, and environment files are excluded by Git ignore rules.
+- The current repository focuses on frontend development. Authentication, mock data, and prototype screens are not a substitute for production backend services or live integrations.
 
-## Future Scope
+## Team and contributions
 
-Potential next development steps include: - Backend and database
-integration - Secure authentication and role-based access - Live
-hospital, bed, and emergency availability data - Real-time ambulance
-location and trip updates - Integration testing across the mobile and
-web applications
+MediResQ is being developed as a collaborative academic project. The mobile and web applications are maintained as separate frontend codebases in this repository.
 
-------------------------------------------------------------------------
+_Add team member names, roles, institution, and project-guide details here if required for the evaluation._
 
-## Repository
+## Future scope
 
-Source code: <https://github.com/deep102006/MediresQ>
+- Backend and database integration
+- Secure authentication and role-based access
+- Live hospital, bed, and emergency availability data
+- Real-time ambulance location and trip updates
+- Integration testing across mobile and web applications
 
-------------------------------------------------------------------------
+## Source code
+
+[GitHub repository — MediResQ](https://github.com/deep102006/MediresQ)
+
+---
 
 *Built as part of an academic project.*
