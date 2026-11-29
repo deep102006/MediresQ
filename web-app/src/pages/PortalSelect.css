@@ -1,0 +1,286 @@
+/* ==========================================================================
+   Workspace / Portal Selection Screen — Scoped Styles (.portal-select)
+   Uses existing MediResQ theme tokens without modifying any global CSS.
+   ========================================================================== */
+
+.portal-select {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+  background-image: var(--color-bg-mesh);
+  overflow-x: hidden;
+}
+
+.portal-select__backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.portal-select__ripples {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1120px;
+  height: 1120px;
+  transform: translate(-50%, -50%);
+  opacity: 0.34;
+}
+
+.portal-select__header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-8);
+  max-width: 1160px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.portal-select__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.portal-select__brand-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.portal-select__brand-tag {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-top: 1px;
+}
+
+.portal-select__main {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-4) var(--space-8) var(--space-8);
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.portal-select__hero {
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto var(--space-8);
+}
+
+.portal-select__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-bottom: var(--space-4);
+}
+
+.portal-select__heading {
+  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.14;
+  color: var(--color-text);
+  margin-bottom: var(--space-3);
+}
+
+.portal-select__subtitle {
+  font-size: 1.02rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+.portal-select__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.portal-select__card {
+  padding: var(--space-8);
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+
+.portal-select__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.portal-select__card-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--color-accent-bright) 0%, var(--color-accent) 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 18px -6px rgba(var(--color-accent-rgb), 0.45);
+  flex-shrink: 0;
+}
+
+.portal-select__category {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.portal-select__card-title {
+  font-size: 1.42rem;
+  font-weight: 800;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+.portal-select__card-desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.portal-select__divider {
+  height: 1px;
+  background: var(--color-border);
+}
+
+.portal-select__features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.portal-select__features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.portal-select__feature-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.portal-select__cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 13px 18px;
+  border-radius: 13px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.portal-select__card:hover .portal-select__cta {
+  background: linear-gradient(135deg, var(--color-accent-bright) 0%, var(--color-accent) 100%);
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+.portal-select__footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: var(--space-4) var(--space-6) var(--space-6);
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+/* Minimal Auth Route Placeholder (.portal-auth-placeholder) */
+.portal-auth-placeholder {
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-8);
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.portal-auth-placeholder__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .portal-select__grid {
+    grid-template-columns: 1fr;
+  }
+  .portal-select__header,
+  .portal-select__main {
+    padding-left: var(--space-5);
+    padding-right: var(--space-5);
+  }
+  .portal-select__card {
+    padding: var(--space-6);
+  }
+}
+
+@media (max-width: 520px) {
+  .portal-select__header {
+    padding: var(--space-4);
+  }
+  .portal-select__main {
+    padding: var(--space-3) var(--space-4) var(--space-6);
+  }
+  .portal-auth-placeholder {
+    padding: var(--space-6);
+  }
+  .portal-auth-placeholder__actions .btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,332 @@
+/* MediResQ design tokens — Sky-Gray Clinical Light + Midnight Navy Dark (Mobile Theme).
+ * Light: Richer sky-bluish gray canvas so frosted glass cards stand out with crisp depth.
+ * Dark:  Deep midnight navy-indigo canvas matching the MediResQ mobile app.
+ */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* MediResQ Tri-Color Brand Wordmark */
+  --brand-medi: #2563eb;
+  --brand-res: #ef4454;
+  --brand-q: #9333ea;
+
+  /* Core Brand */
+  --color-brand: #0e4a63;
+  --color-brand-strong: #083346;
+  --color-brand-soft: rgba(14, 74, 99, 0.09);
+
+  /* Hospital Portal Accent (Composed Clinical Teal — calm, non-neon) */
+  --color-accent: #0f6f7e;
+  --color-accent-strong: #0b5865;
+  --color-accent-bright: #19899a;
+  --color-accent-soft: rgba(15, 111, 126, 0.12);
+  --color-accent-rgb: 15, 111, 126;
+  --color-accent-bright-rgb: 25, 137, 154;
+
+  /* Richer Sky-Bluish Gray Canvas — strong separation behind frosted white glass cards */
+  --color-bg: #c4d1de;
+  --color-bg-mesh:
+    radial-gradient(ellipse 72% 58% at 10% 0%, rgba(126, 168, 206, 0.42), transparent 62%),
+    radial-gradient(ellipse 68% 58% at 92% 18%, rgba(138, 166, 194, 0.36), transparent 60%),
+    radial-gradient(ellipse 75% 60% at 50% 100%, rgba(146, 184, 210, 0.36), transparent 66%),
+    linear-gradient(160deg, #cad7e4 0%, #becdd9 52%, #c5d4e1 100%);
+
+  /* Solid & Subtle Surfaces */
+  --color-surface: rgba(252, 254, 255, 0.9);
+  --color-surface-solid: #fcfdfe;
+  --color-surface-alt: rgba(214, 225, 236, 0.62);
+  --color-border: rgba(15, 36, 54, 0.12);
+  --color-border-strong: rgba(15, 36, 54, 0.22);
+
+  /* Glassmorphism Tokens — crisp floating white-glass separation */
+  --glass-bg: rgba(251, 253, 255, 0.84);
+  --glass-bg-strong: rgba(253, 254, 255, 0.92);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.96);
+  --glass-bg-subtle: rgba(230, 238, 246, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --glass-border-outer: rgba(15, 42, 62, 0.14);
+  --glass-inner-glow: rgba(255, 255, 255, 0.95);
+  --glass-blur: 18px;
+  --glass-shadow:
+    0 2px 4px rgba(15, 33, 48, 0.07),
+    0 12px 28px -10px rgba(15, 38, 56, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --glass-shadow-hover:
+    0 6px 14px rgba(15, 33, 48, 0.09),
+    0 20px 36px -12px rgba(15, 48, 68, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+
+  /* Soft Liquid-Glass Reflection Tokens */
+  --ripple-crest: rgba(255, 255, 255, 0.9);
+  --ripple-ring: rgba(15, 111, 126, 0.15);
+  --ripple-ring-soft: rgba(15, 111, 126, 0.06);
+  --ripple-edge: rgba(15, 111, 126, 0.3);
+
+  /* Typography Colors */
+  --color-text: #101d2a;
+  --color-text-muted: #46586a;
+  --color-text-subtle: #647789;
+
+  /* Sidebar (Deep composed clinical slate) */
+  --color-sidebar-bg: #12212e;
+  --color-sidebar-bg-gradient: linear-gradient(180deg, #162635 0%, #0f1b26 100%);
+  --color-sidebar-border: rgba(255, 255, 255, 0.08);
+  --color-sidebar-text: #b4c2ce;
+  --color-sidebar-muted: rgba(180, 194, 206, 0.56);
+  --color-sidebar-active: #ffffff;
+  --color-sidebar-active-bg: rgba(25, 137, 154, 0.22);
+  --color-sidebar-hover: rgba(255, 255, 255, 0.07);
+
+  /* Warm Orange Accent (Topbar Notification & Admin Profile) */
+  --warm-bg: rgba(255, 237, 213, 0.95);
+  --warm-bg-hover: rgba(254, 224, 186, 1);
+  --warm-border: rgba(217, 119, 36, 0.36);
+  --warm-text: #8c3d08;
+  --warm-subtext: #a55114;
+  --warm-avatar-bg: linear-gradient(135deg, #ea8c2a 0%, #d96416 100%);
+  --warm-dot: #d95d16;
+
+  /* Semantic Status Colors */
+  --color-critical: #cc3344;
+  --color-critical-soft: rgba(204, 51, 68, 0.13);
+  --color-warning: #b06800;
+  --color-warning-soft: rgba(194, 118, 0, 0.14);
+  --color-success: #167948;
+  --color-success-soft: rgba(22, 121, 72, 0.13);
+  --color-info: #225eb5;
+  --color-info-soft: rgba(34, 94, 181, 0.13);
+  --color-neutral: #516272;
+  --color-neutral-soft: rgba(81, 98, 114, 0.14);
+
+  /* Charts */
+  --chart-grid: rgba(15, 42, 62, 0.1);
+  --chart-axis: #4c5e70;
+  --chart-primary: #0f6f7e;
+  --chart-secondary: #3b82b8;
+  --chart-tertiary: #198754;
+  --chart-quaternary: #d97724;
+  --chart-muted-bar: rgba(15, 111, 126, 0.16);
+  --chart-tooltip-bg: rgba(17, 30, 43, 0.94);
+  --chart-tooltip-text: #f3f7fa;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.6rem;
+
+  /* Spacing (4px scale) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: var(--glass-shadow);
+  --shadow-pop: 0 18px 40px -12px rgba(15, 33, 48, 0.24), 0 2px 6px rgba(15, 33, 48, 0.09);
+
+  /* Layout */
+  --sidebar-width: 258px;
+  --sidebar-collapsed: 74px;
+  --topbar-height: 68px;
+}
+
+/* Platform Management Console — Light Mode (Cool Slate-Blue-Lavender Gray + Purple) */
+[data-section='console'] {
+  --color-accent: #5846b8;
+  --color-accent-strong: #45359c;
+  --color-accent-bright: #6f5cd0;
+  --color-accent-soft: rgba(88, 70, 184, 0.12);
+  --color-accent-rgb: 88, 70, 184;
+  --color-accent-bright-rgb: 111, 92, 208;
+
+  --color-bg: #c8cbe0;
+  --color-bg-mesh:
+    radial-gradient(ellipse 72% 58% at 10% 0%, rgba(144, 146, 204, 0.4), transparent 62%),
+    radial-gradient(ellipse 68% 58% at 92% 18%, rgba(154, 152, 206, 0.34), transparent 60%),
+    linear-gradient(160deg, #cdd0e4 0%, #c1c5dc 52%, #c9cce1 100%);
+
+  --glass-border-outer: rgba(42, 34, 84, 0.14);
+  --glass-shadow-hover:
+    0 6px 14px rgba(24, 20, 52, 0.08),
+    0 20px 36px -12px rgba(62, 50, 130, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+
+  --ripple-ring: rgba(88, 70, 184, 0.15);
+  --ripple-ring-soft: rgba(88, 70, 184, 0.06);
+  --ripple-edge: rgba(88, 70, 184, 0.3);
+
+  --color-sidebar-bg: #1a182c;
+  --color-sidebar-bg-gradient: linear-gradient(180deg, #201d36 0%, #151324 100%);
+  --color-sidebar-border: rgba(255, 255, 255, 0.08);
+  --color-sidebar-text: #c2bfd9;
+  --color-sidebar-active-bg: rgba(111, 92, 208, 0.24);
+
+  --chart-primary: #5846b8;
+  --chart-secondary: #8372db;
+  --chart-muted-bar: rgba(88, 70, 184, 0.16);
+}
+
+/* ==========================================================================
+   DARK THEME — MediResQ Mobile App Midnight Navy-Indigo Glass Theme
+   ========================================================================== */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --brand-medi: #4f8ef7;
+  --brand-res: #ff5668;
+  --brand-q: #a855f7;
+
+  --color-brand: #3b82f6;
+  --color-brand-strong: #60a5fa;
+  --color-brand-soft: rgba(59, 130, 246, 0.16);
+
+  /* Hospital Portal Accent in Dark Mode (Crisp Medical Blue) */
+  --color-accent: #3b82f6;
+  --color-accent-strong: #2563eb;
+  --color-accent-bright: #60a5fa;
+  --color-accent-soft: rgba(59, 130, 246, 0.18);
+  --color-accent-rgb: 59, 130, 246;
+  --color-accent-bright-rgb: 96, 165, 250;
+
+  /* Mobile-Matched Deep Midnight Navy → Indigo → Ocean-Slate Gradient */
+  --color-bg: #14192d;
+  --color-bg-mesh:
+    radial-gradient(ellipse 68% 55% at 10% 8%, rgba(36, 50, 96, 0.55), transparent 62%),
+    radial-gradient(ellipse 62% 55% at 92% 28%, rgba(56, 38, 92, 0.42), transparent 60%),
+    radial-gradient(ellipse 75% 58% at 80% 96%, rgba(20, 66, 86, 0.44), transparent 64%),
+    linear-gradient(160deg, #13182c 0%, #191d36 52%, #132234 100%);
+
+  --color-surface: rgba(29, 35, 58, 0.78);
+  --color-surface-solid: #1e243b;
+  --color-surface-alt: rgba(36, 44, 72, 0.68);
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Dark Midnight Glassmorphism */
+  --glass-bg: rgba(28, 34, 56, 0.72);
+  --glass-bg-strong: rgba(33, 40, 66, 0.84);
+  --glass-bg-elevated: rgba(39, 47, 76, 0.92);
+  --glass-bg-subtle: rgba(24, 29, 49, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-outer: rgba(4, 7, 20, 0.42);
+  --glass-inner-glow: rgba(255, 255, 255, 0.1);
+  --glass-blur: 18px;
+  --glass-shadow:
+    0 2px 6px rgba(4, 7, 20, 0.35),
+    0 14px 32px -10px rgba(4, 7, 20, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --glass-shadow-hover:
+    0 8px 18px rgba(4, 7, 20, 0.42),
+    0 24px 44px -12px rgba(4, 7, 20, 0.7),
+    0 0 0 1px rgba(96, 165, 250, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+
+  /* Subtle Liquid-Glass Reflections in Dark Mode */
+  --ripple-crest: rgba(255, 255, 255, 0.18);
+  --ripple-ring: rgba(96, 165, 250, 0.14);
+  --ripple-ring-soft: rgba(168, 85, 247, 0.08);
+  --ripple-edge: rgba(129, 178, 255, 0.3);
+
+  /* Dark Typography */
+  --color-text: #f1f4fc;
+  --color-text-muted: #9aa5c4;
+  --color-text-subtle: #6e7a9c;
+
+  /* Sidebar Dark */
+  --color-sidebar-bg: rgba(17, 22, 41, 0.92);
+  --color-sidebar-bg-gradient: linear-gradient(180deg, #161b32 0%, #101528 100%);
+  --color-sidebar-border: rgba(255, 255, 255, 0.08);
+  --color-sidebar-text: #adb7d4;
+  --color-sidebar-muted: rgba(173, 183, 212, 0.5);
+  --color-sidebar-active: #ffffff;
+  --color-sidebar-active-bg: rgba(59, 130, 246, 0.22);
+  --color-sidebar-hover: rgba(255, 255, 255, 0.06);
+
+  /* Warm Orange Accent Adapted for Dark Mode */
+  --warm-bg: rgba(245, 158, 11, 0.16);
+  --warm-bg-hover: rgba(245, 158, 11, 0.24);
+  --warm-border: rgba(251, 146, 60, 0.34);
+  --warm-text: #fdba74;
+  --warm-subtext: #e2b483;
+  --warm-avatar-bg: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  --warm-dot: #fb923c;
+
+  /* Semantic Status Dark */
+  --color-critical: #ff5c6f;
+  --color-critical-soft: rgba(255, 92, 111, 0.16);
+  --color-warning: #fbbf24;
+  --color-warning-soft: rgba(251, 191, 36, 0.16);
+  --color-success: #2dd4bf;
+  --color-success-soft: rgba(45, 212, 191, 0.16);
+  --color-info: #60a5fa;
+  --color-info-soft: rgba(96, 165, 250, 0.17);
+  --color-neutral: #9ca7c4;
+  --color-neutral-soft: rgba(156, 167, 196, 0.16);
+
+  /* Charts Dark */
+  --chart-grid: rgba(255, 255, 255, 0.08);
+  --chart-axis: #93a0c2;
+  --chart-primary: #60a5fa;
+  --chart-secondary: #a855f7;
+  --chart-tertiary: #2dd4bf;
+  --chart-quaternary: #ff5c6f;
+  --chart-muted-bar: rgba(96, 165, 250, 0.2);
+  --chart-tooltip-bg: rgba(16, 21, 40, 0.96);
+  --chart-tooltip-text: #f3f6ff;
+
+  --shadow-pop: 0 22px 48px -12px rgba(4, 7, 20, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* Platform Management Console — Dark Mode (Midnight Indigo + MediResQ Purple) */
+[data-theme='dark'] [data-section='console'],
+[data-theme='dark'][data-section='console'] {
+  --color-accent: #8b5cf6;
+  --color-accent-strong: #7c3aed;
+  --color-accent-bright: #a855f7;
+  --color-accent-soft: rgba(168, 85, 247, 0.18);
+  --color-accent-rgb: 139, 92, 246;
+  --color-accent-bright-rgb: 168, 85, 247;
+
+  --color-bg: #14192d;
+  --color-bg-mesh:
+    radial-gradient(ellipse 68% 55% at 10% 8%, rgba(44, 42, 92, 0.55), transparent 62%),
+    radial-gradient(ellipse 62% 55% at 92% 28%, rgba(68, 38, 108, 0.45), transparent 60%),
+    radial-gradient(ellipse 75% 58% at 80% 96%, rgba(28, 46, 84, 0.44), transparent 64%),
+    linear-gradient(160deg, #13162b 0%, #1a1a38 52%, #141e33 100%);
+
+  --glass-border-outer: rgba(4, 7, 20, 0.42);
+  --glass-shadow-hover:
+    0 8px 18px rgba(4, 7, 20, 0.42),
+    0 24px 44px -12px rgba(4, 7, 20, 0.7),
+    0 0 0 1px rgba(168, 85, 247, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+
+  --ripple-ring: rgba(168, 85, 247, 0.16);
+  --ripple-edge: rgba(192, 132, 252, 0.32);
+
+  --color-sidebar-bg: rgba(17, 20, 41, 0.92);
+  --color-sidebar-bg-gradient: linear-gradient(180deg, #171936 0%, #101228 100%);
+  --color-sidebar-active-bg: rgba(168, 85, 247, 0.22);
+
+  --chart-primary: #a855f7;
+  --chart-secondary: #60a5fa;
+  --chart-muted-bar: rgba(168, 85, 247, 0.2);
+}

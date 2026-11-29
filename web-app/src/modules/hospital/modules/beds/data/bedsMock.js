@@ -1,0 +1,393 @@
+// Synthetic demonstration room and bed data for City Care Multispeciality Hospital.
+// Pricing values are illustrative demo rates only.
+// Emergency Room beds are maintained separately from normal room categories.
+
+export const ROOM_CATEGORIES = [
+  {
+    key: 'Premium',
+    description: 'Executive suite with dedicated attendant lounge & priority monitoring',
+    singlePriceDemo: '₹8,500 / day',
+    doublePriceDemo: '₹6,200 / day',
+  },
+  {
+    key: 'Elite',
+    description: 'Upgraded clinical room with central oxygen & multipara readiness',
+    singlePriceDemo: '₹5,800 / day',
+    doublePriceDemo: '₹4,200 / day',
+  },
+  {
+    key: 'Normal',
+    description: 'Standard inpatient ward room with nurse-call & oxygen port',
+    singlePriceDemo: '₹3,400 / day',
+    doublePriceDemo: '₹2,400 / day',
+  },
+  {
+    key: 'General',
+    description: 'Essential care ward designed for high-capacity stabilization',
+    singlePriceDemo: '₹1,800 / day',
+    doublePriceDemo: '₹1,200 / day',
+  },
+];
+
+export const BED_STATUSES = ['Available', 'Occupied', 'Reserved', 'Under Maintenance'];
+
+export const INITIAL_ROOMS = [
+  // Premium
+  {
+    roomNumber: '501',
+    category: 'Premium',
+    roomType: 'Single-bed',
+    floor: '5th Floor · East Wing',
+    beds: [
+      {
+        id: '501-A',
+        status: 'Occupied',
+        patientId: 'PAT-1190',
+        patientName: 'Neha Kapoor',
+        admissionRef: 'ADM-1190',
+        emergencyRef: 'ER-24069',
+        maintenanceNote: null,
+      },
+    ],
+  },
+  {
+    roomNumber: '502',
+    category: 'Premium',
+    roomType: 'Single-bed',
+    floor: '5th Floor · East Wing',
+    beds: [
+      {
+        id: '502-A',
+        status: 'Available',
+        patientId: null,
+        patientName: null,
+        admissionRef: null,
+        emergencyRef: null,
+        maintenanceNote: null,
+      },
+    ],
+  },
+  {
+    roomNumber: '503',
+    category: 'Premium',
+    roomType: 'Double-bed',
+    floor: '5th Floor · East Wing',
+    beds: [
+      {
+        id: '503-A',
+        status: 'Reserved',
+        patientId: null,
+        patientName: 'Reserved · Incoming Transfer',
+        admissionRef: null,
+        emergencyRef: 'ER-24078',
+        maintenanceNote: null,
+      },
+      {
+        id: '503-B',
+        status: 'Available',
+        patientId: null,
+        patientName: null,
+        admissionRef: null,
+        emergencyRef: null,
+        maintenanceNote: null,
+      },
+    ],
+  },
+
+  // Elite
+  {
+    roomNumber: '204',
+    category: 'Elite',
+    roomType: 'Double-bed',
+    floor: '2nd Floor · Central Wing',
+    beds: [
+      {
+        id: '204-A',
+        status: 'Occupied',
+        patientId: 'PAT-1192',
+        patientName: 'Sita Ghosh',
+        admissionRef: 'ADM-1192',
+        emergencyRef: 'ER-24071',
+        maintenanceNote: null,
+      },
+      {
+        id: '204-B',
+        status: 'Available',
+        patientId: null,
+        patientName: null,
+        admissionRef: null,
+        emergencyRef: null,
+        maintenanceNote: null,
+      },
+    ],
+  },
+  {
+    roomNumber: '205',
+    category: 'Elite',
+    roomType: 'Single-bed',
+    floor: '2nd Floor · Central Wing',
+    beds: [
+      {
+        id: '205-A',
+        status: 'Under Maintenance',
+        patientId: null,
+        patientName: null,
+        admissionRef: null,
+        emergencyRef: null,
+        maintenanceNote: 'Oxygen wall-valve inspection & deep sanitization',
+      },
+    ],
+  },
+  {
+    roomNumber: '206',
+    category: 'Elite',
+    roomType: 'Double-bed',
+    floor: '2nd Floor · Central Wing',
+    beds: [
+      {
+        id: '206-A',
+        status: 'Available',
+        patientId: null,
+        patientName: null,
+        admissionRef: null,
+        emergencyRef: null,
+        maintenanceNote: null,
+      },
+      {
+        id: '206-B',
+        status: 'Occupied',
+        patientId: 'PAT-1184',
+        patientName: 'Ritu Sen (Demo)',
+        admissionRef: 'ADM-1184',
+        emergencyRef: 'ER-24061',
+        maintenanceNote: null,
+      },
+    ],
+  },
+
+  // Normal
+  {
+    roomNumber: 'N-108',
+    category: 'Normal',
+    roomType: 'Double-bed',
+    floor: '1st Floor · North Wing',
+    beds: [
+      {
+        id: 'N-108-A',
+        status: 'Available',
+        patientId: null,
+        patientName: null,
+        admissionRef: null,
+        emergencyRef: null,
+        maintenanceNote: null,
+      },
+      {
+        id: 'N-108-B',
+        status: 'Occupied',
+        patientId: 'PAT-1181',
+        patientName: 'Biplab Paul (Demo)',
+        admissionRef: 'ADM-1181',
+        emergencyRef: 'ER-24055',
+        maintenanceNote: null,
+      },
+    ],
+  },
+  {
+    roomNumber: 'N-109',
+    category: 'Normal',
+    roomType: 'Single-bed',
+    floor: '1st Floor · North Wing',
+    beds: [
+      {
+        id: 'N-109-A',
+        status: 'Available',
+        patientId: null,
+        patientName: null,
+        admissionRef: null,
+        emergencyRef: null,
+        maintenanceNote: null,
+      },
+    ],
+  },
+  {
+    roomNumber: 'N-110',
+    category: 'Normal',
+    roomType: 'Double-bed',
+    floor: '1st Floor · North Wing',
+    beds: [
+      {
+        id: 'N-110-A',
+        status: 'Reserved',
+        patientId: null,
+        patientName: 'Reserved · Post-ER Intake',
+        admissionRef: null,
+        emergencyRef: 'ER-24075',
+        maintenanceNote: null,
+      },
+      {
+        id: 'N-110-B',
+        status: 'Available',
+        patientId: null,
+        patientName: null,
+        admissionRef: null,
+        emergencyRef: null,
+        maintenanceNote: null,
+      },
+    ],
+  },
+
+  // General
+  {
+    roomNumber: 'G-17',
+    category: 'General',
+    roomType: 'Double-bed',
+    floor: 'Ground Floor · South Ward',
+    beds: [
+      {
+        id: 'G-17-A',
+        status: 'Occupied',
+        patientId: 'PAT-1191',
+        patientName: 'Arjun Mehta',
+        admissionRef: 'ADM-1191',
+        emergencyRef: 'ER-24070',
+        maintenanceNote: null,
+      },
+      {
+        id: 'G-17-B',
+        status: 'Available',
+        patientId: null,
+        patientName: null,
+        admissionRef: null,
+        emergencyRef: null,
+        maintenanceNote: null,
+      },
+    ],
+  },
+  {
+    roomNumber: 'G-18',
+    category: 'General',
+    roomType: 'Double-bed',
+    floor: 'Ground Floor · South Ward',
+    beds: [
+      {
+        id: 'G-18-A',
+        status: 'Available',
+        patientId: null,
+        patientName: null,
+        admissionRef: null,
+        emergencyRef: null,
+        maintenanceNote: null,
+      },
+      {
+        id: 'G-18-B',
+        status: 'Under Maintenance',
+        patientId: null,
+        patientName: null,
+        admissionRef: null,
+        emergencyRef: null,
+        maintenanceNote: 'Bedside rail repair scheduled',
+      },
+    ],
+  },
+  {
+    roomNumber: 'G-19',
+    category: 'General',
+    roomType: 'Single-bed',
+    floor: 'Ground Floor · South Ward',
+    beds: [
+      {
+        id: 'G-19-A',
+        status: 'Available',
+        patientId: null,
+        patientName: null,
+        admissionRef: null,
+        emergencyRef: null,
+        maintenanceNote: null,
+      },
+    ],
+  },
+];
+
+// Emergency Room Beds — strictly separated from normal room categories
+export const INITIAL_ER_BEDS = [
+  {
+    id: 'ER-B01',
+    bayName: 'Resuscitation Bay 1',
+    status: 'Occupied',
+    patientId: 'PAT-1187',
+    patientName: 'Sandeep Banerjee',
+    admissionRef: 'ER-ADM-01',
+    emergencyRef: 'ER-24075',
+    maintenanceNote: null,
+  },
+  {
+    id: 'ER-B02',
+    bayName: 'Resuscitation Bay 2',
+    status: 'Reserved',
+    patientId: null,
+    patientName: 'Reserved · Neuro / Stroke Intake',
+    admissionRef: null,
+    emergencyRef: 'ER-24078',
+    maintenanceNote: null,
+  },
+  {
+    id: 'ER-B03',
+    bayName: 'Trauma Stabilization 1',
+    status: 'Available',
+    patientId: null,
+    patientName: null,
+    admissionRef: null,
+    emergencyRef: null,
+    maintenanceNote: null,
+  },
+  {
+    id: 'ER-B04',
+    bayName: 'Trauma Stabilization 2',
+    status: 'Available',
+    patientId: null,
+    patientName: null,
+    admissionRef: null,
+    emergencyRef: null,
+    maintenanceNote: null,
+  },
+  {
+    id: 'ER-B05',
+    bayName: 'Acute Care Bay 1',
+    status: 'Occupied',
+    patientId: 'PAT-1186',
+    patientName: 'Kavita Dey',
+    admissionRef: 'ER-ADM-02',
+    emergencyRef: 'ER-24074',
+    maintenanceNote: null,
+  },
+  {
+    id: 'ER-B06',
+    bayName: 'Acute Care Bay 2',
+    status: 'Available',
+    patientId: null,
+    patientName: null,
+    admissionRef: null,
+    emergencyRef: null,
+    maintenanceNote: null,
+  },
+  {
+    id: 'ER-B07',
+    bayName: 'Observation Bay 1',
+    status: 'Available',
+    patientId: null,
+    patientName: null,
+    admissionRef: null,
+    emergencyRef: null,
+    maintenanceNote: null,
+  },
+  {
+    id: 'ER-B08',
+    bayName: 'Isolation / Respiratory Bay',
+    status: 'Under Maintenance',
+    patientId: null,
+    patientName: null,
+    admissionRef: null,
+    emergencyRef: null,
+    maintenanceNote: 'Negative-pressure filter sterilization in progress',
+  },
+];

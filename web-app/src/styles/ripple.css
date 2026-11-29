@@ -1,0 +1,153 @@
+/* ==========================================================================
+   MediResQ Glassmorphism, Hover Elevation & Soft Liquid-Glass Reflections
+   ========================================================================== */
+
+@keyframes surfaceDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate3d(-5px, 4px, 0) scale(1.04);
+    opacity: 0.82;
+  }
+}
+
+/* Primary Frosted Glass Surface */
+.glass-surface {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), 0 0 0 1px var(--glass-border-outer);
+  border-radius: var(--radius-lg);
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    background-color 0.22s ease;
+}
+
+/* Elevated Glass Card with Soft Water-Light Reflection & Smooth Hover Lift */
+.ripple-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Soft curved sheen in upper-right corner */
+.ripple-card::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: -60px;
+  width: 210px;
+  height: 170px;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    var(--ripple-ring) 0%,
+    var(--ripple-ring-soft) 45%,
+    transparent 74%
+  );
+  opacity: 0.45;
+  transition: opacity 0.32s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Crisp glass rim reflection */
+.ripple-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    135deg,
+    var(--ripple-crest) 0%,
+    transparent 28%,
+    transparent 72%,
+    var(--ripple-edge) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0.55;
+  transition: opacity 0.28s ease;
+}
+
+.ripple-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.ripple-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--glass-shadow-hover);
+  background: var(--glass-bg-strong);
+}
+
+.ripple-card:hover::before {
+  opacity: 0.85;
+  animation: surfaceDrift 6s ease-in-out infinite;
+}
+
+.ripple-card:hover::after {
+  opacity: 0.95;
+}
+
+/* Subtler hover lift for large table containers */
+.ripple-card--subtle::before {
+  opacity: 0.22;
+}
+
+.ripple-card--subtle:hover {
+  transform: translateY(-1.5px);
+}
+
+.ripple-card--subtle:hover::before {
+  opacity: 0.48;
+  animation: none;
+}
+
+/* Soft ambient backdrop depth */
+.shell-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.shell-ambient__rings {
+  position: absolute;
+  top: -200px;
+  right: -160px;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(var(--color-accent-rgb), 0.07) 0%,
+    transparent 68%
+  );
+}
+
+.shell-ambient__rings--bottom {
+  top: auto;
+  right: auto;
+  bottom: -240px;
+  left: 160px;
+  width: 520px;
+  height: 520px;
+  opacity: 0.65;
+}

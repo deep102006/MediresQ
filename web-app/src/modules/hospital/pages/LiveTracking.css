@@ -1,0 +1,397 @@
+/* ==========================================================================
+   Module 04: Live Ambulance Tracking — Scoped Styles (.live-tracking)
+   Inherits existing MediResQ theme variables. Zero global CSS changes.
+   ========================================================================== */
+
+.live-tracking {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+/* Header Demo Simulation Badge */
+.live-tracking .lt-sim-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.live-tracking .lt-sim-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-warning);
+  box-shadow: 0 0 0 3px var(--color-warning-soft);
+}
+
+.live-tracking .lt-sim-dot--active {
+  background: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+/* Primary Workspace: Large Map Focus + Right Details Panel */
+.live-tracking .lt-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+/* ---------- Map Card & Interactive SVG Canvas ---------- */
+.live-tracking .lt-map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: 10px var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--glass-bg-subtle);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.live-tracking .lt-map-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.live-tracking .lt-zoom-btn {
+  height: 30px;
+  min-width: 30px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--glass-bg-elevated);
+  color: var(--color-text);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.live-tracking .lt-zoom-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.live-tracking .lt-map-viewport {
+  position: relative;
+  width: 100%;
+  height: 470px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(var(--color-accent-rgb), 0.08), transparent 68%),
+    var(--glass-bg-subtle);
+}
+
+.live-tracking .lt-map-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.25s ease;
+  transform-origin: center center;
+}
+
+.live-tracking .lt-road {
+  stroke: var(--color-border-strong);
+  stroke-width: 2;
+  fill: none;
+  opacity: 0.55;
+}
+
+.live-tracking .lt-road--major {
+  stroke-width: 4;
+  opacity: 0.42;
+}
+
+.live-tracking .lt-zone-label {
+  fill: var(--color-text-subtle);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+}
+
+.live-tracking .lt-route-line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 5;
+  opacity: 0.45;
+  transition: opacity 0.2s ease, stroke-width 0.2s ease;
+}
+
+.live-tracking .lt-route-line--selected {
+  stroke-width: 4;
+  opacity: 0.95;
+}
+
+.live-tracking .lt-marker {
+  cursor: pointer;
+}
+
+.live-tracking .lt-marker-label {
+  fill: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* Floating Incident Callout inside Map */
+.live-tracking .lt-incident-callout {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  max-width: 320px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: var(--glass-bg-elevated);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-pop);
+  font-size: var(--text-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 5;
+}
+
+.live-tracking .lt-incident-callout__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Map Legend */
+.live-tracking .lt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 11px var(--space-5);
+  border-top: 1px solid var(--color-border);
+  background: var(--glass-bg-subtle);
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.live-tracking .lt-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.live-tracking .lt-legend__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ---------- Details Panel ---------- */
+.live-tracking .lt-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.live-tracking .lt-details__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  flex-wrap: wrap;
+}
+
+.live-tracking .lt-details__id {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.live-tracking .lt-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.live-tracking .lt-sec__title {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.live-tracking .lt-sec__title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.live-tracking .lt-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.live-tracking .lt-info-item {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--glass-bg-subtle);
+  border: 1px solid var(--color-border);
+  min-width: 0;
+}
+
+.live-tracking .lt-info-item--full {
+  grid-column: 1 / -1;
+}
+
+.live-tracking .lt-info-label {
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-subtle);
+  margin-bottom: 2px;
+}
+
+.live-tracking .lt-info-val {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text);
+  word-break: break-word;
+}
+
+.live-tracking .lt-info-val--na {
+  font-weight: 500;
+  color: var(--color-text-subtle);
+  font-style: italic;
+}
+
+/* Status Pills */
+.live-tracking .lt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.live-tracking .lt-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.live-tracking .lt-pill--success { background: var(--color-success-soft); color: var(--color-success); }
+.live-tracking .lt-pill--info    { background: var(--color-info-soft);    color: var(--color-info); }
+.live-tracking .lt-pill--accent  { background: var(--color-accent-soft);  color: var(--color-accent); }
+.live-tracking .lt-pill--warning { background: var(--color-warning-soft); color: var(--color-warning); }
+.live-tracking .lt-pill--neutral { background: var(--color-neutral-soft); color: var(--color-neutral); }
+
+/* ---------- Tracked Ambulance List (Separate Section Below Map) ---------- */
+.live-tracking .lt-list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: 12px var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--glass-bg-subtle);
+}
+
+.live-tracking .lt-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--glass-bg-elevated);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text-muted);
+  min-width: 230px;
+  flex: 1;
+  max-width: 320px;
+}
+
+.live-tracking .lt-search input {
+  border: 0;
+  background: transparent;
+  outline: none;
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.live-tracking .lt-row {
+  cursor: pointer;
+}
+
+.live-tracking .lt-row--selected {
+  background: rgba(var(--color-accent-rgb), 0.11) !important;
+}
+
+.live-tracking .lt-empty {
+  padding: 34px var(--space-5);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* Responsive */
+@media (max-width: 1180px) {
+  .live-tracking .lt-top-grid {
+    grid-template-columns: 1fr;
+  }
+  .live-tracking .lt-map-viewport {
+    height: 400px;
+  }
+}
+
+@media (max-width: 640px) {
+  .live-tracking .lt-map-viewport {
+    height: 320px;
+  }
+  .live-tracking .lt-info-grid {
+    grid-template-columns: 1fr;
+  }
+  .live-tracking .lt-search {
+    max-width: 100%;
+    width: 100%;
+  }
+}
